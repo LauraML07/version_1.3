@@ -7,7 +7,6 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
-import com.example.versin12.R
 import com.example.versin12.databinding.FragmentDetalleCafeteriaBinding
 
 class DetalleCafeteriaFragment : Fragment() {
@@ -39,8 +38,8 @@ class DetalleCafeteriaFragment : Fragment() {
 
         Glide.with(requireContext())
             .load(image)
-            .placeholder(R.drawable.ic_menu_gallery)
-            .error(R.drawable.ic_menu_gallery)
+            .placeholder(android.R.drawable.ic_menu_gallery)
+            .error(android.R.drawable.ic_menu_gallery)
             .centerCrop()
             .into(binding.ivDetalleImagen)
 

@@ -3,7 +3,6 @@ package com.example.versin12.ui.adapters
 import android.view.View
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.example.versin12.R
 import com.example.versin12.databinding.ItemCafeteriaBinding
 import com.example.versin12.models.Cafeteria
 
@@ -24,8 +23,8 @@ class ViewHCafeteria(
 
         Glide.with(itemView.context)
             .load(cafeteria.image)
-            .placeholder(R.drawable.ic_menu_gallery)
-            .error(R.drawable.ic_menu_gallery)
+            .placeholder(android.R.drawable.ic_menu_gallery)
+            .error(android.R.drawable.ic_menu_gallery)
             .centerCrop()
             .into(binding.ivCafeteria)
 

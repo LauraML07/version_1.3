@@ -24,7 +24,7 @@
                 android:layout_height="220dp"
                 android:contentDescription="Imagen de la cafetería"
                 android:scaleType="centerCrop"
-                android:src="@drawable/ic_menu_gallery" />
+                android:src="@android:drawable/ic_menu_gallery" />
 
             <LinearLayout
                 android:layout_width="match_parent"
