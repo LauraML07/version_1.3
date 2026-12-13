@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "77642489456",
+    "project_id": "caferuta",
+    "storage_bucket": "caferuta.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:77642489456:android:2740de933ffa2678065eb5",
+        "android_client_info": {
+          "package_name": "com.example.versin12"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDoheof2bjNgRUTTRNlcRSVdmJub_WKNIY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -4,24 +4,24 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F1E8"
+    android:background="#EFE5D8"
     android:gravity="center"
     android:orientation="vertical"
-    android:padding="26dp">
+    android:padding="24dp">
 
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:cardBackgroundColor="#FFFFFF"
-        app:cardCornerRadius="24dp"
-        app:cardElevation="8dp">
+        app:cardBackgroundColor="#FFFDF9"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="6dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:padding="26dp">
+            android:padding="24dp">
 
             <ImageView
                 android:layout_width="76dp"
@@ -55,7 +55,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="14dp"
                 android:background="@android:drawable/edit_text"
-                android:hint="Usuario o correo"
+                android:hint="Correo electrónico"
                 android:inputType="textEmailAddress"
                 android:minHeight="48dp"
                 android:padding="12dp" />
@@ -75,12 +75,30 @@
                 android:id="@+id/btnLogin"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
+                android:layout_marginBottom="10dp"
                 android:backgroundTint="#C86D3B"
                 android:text="INICIAR SESIÓN"
                 android:textColor="#FFFFFF"
                 android:textStyle="bold" />
 
+            <Button
+                android:id="@+id/btnRegistrar"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="8dp"
+                android:backgroundTint="#5D4037"
+                android:text="REGISTRARSE"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnRecuperarPass"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="¿Olvidaste tu contraseña? Recuperar"
+                android:textColor="#8D6E63" />
+
         </LinearLayout>
     </androidx.cardview.widget.CardView>
-
 </LinearLayout>

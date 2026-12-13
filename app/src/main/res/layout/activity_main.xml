@@ -1,53 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F1E8"
+    android:background="#EFE5D8"
     android:orientation="vertical"
     tools:context=".MainActivity">
 
-    <LinearLayout
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="#3E2723"
+        app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
+        app:title="CafeRuta"
+        app:titleTextColor="#FFFFFF" />
+
+    <TextView
+        android:id="@+id/tvSaludoUsuario"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#3E2723"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
+        android:background="#F7EFE5"
         android:paddingHorizontal="16dp"
-        android:paddingVertical="10dp">
+        android:paddingVertical="6dp"
+        android:text="CafeRuta"
+        android:textColor="#5D4037"
+        android:textSize="13sp"
+        android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/tvSaludoUsuario"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="CafeRuta · Laura"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <Button
-            android:id="@+id/btnCerrarSesion"
-            android:layout_width="wrap_content"
-            android:layout_height="38dp"
-            android:backgroundTint="#C86D3B"
-            android:text="Cerrar sesión"
-            android:textColor="#FFFFFF"
-            android:textSize="12sp" />
-    </LinearLayout>
-
-    <!-- Contenedor Fragmento 1: Listado horizontal (peso 1 de 6 -> ~16% de altura) -->
     <androidx.fragment.app.FragmentContainerView
-        android:id="@+id/fragment_container_horizontal"
+        android:id="@+id/fragmentContainerCategorias"
         android:name="com.example.versin12.fragment.CategoriasFragment"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <!-- Contenedor Fragmento 2: Listado vertical con CRUD (peso 5 de 6) -->
     <androidx.fragment.app.FragmentContainerView
-        android:id="@+id/fragment_container_vertical"
+        android:id="@+id/fragmentContainerCafeterias"
         android:name="com.example.versin12.fragment.CafeteriasFragment"
         android:layout_width="match_parent"
         android:layout_height="0dp"
