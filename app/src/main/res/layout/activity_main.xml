@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="#EFE5D8"
     android:orientation="vertical"
-    tools:context=".MainActivity">
+    tools:context=".ui.activities.MainActivity">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
@@ -15,6 +15,7 @@
         android:layout_height="?attr/actionBarSize"
         android:background="#3E2723"
         app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
+        app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
         app:title="CafeRuta"
         app:titleTextColor="#FFFFFF" />
 
@@ -31,17 +32,12 @@
         android:textStyle="bold" />
 
     <androidx.fragment.app.FragmentContainerView
-        android:id="@+id/fragmentContainerCategorias"
-        android:name="com.example.versin12.fragment.CategoriasFragment"
+        android:id="@+id/nav_host_fragment"
+        android:name="androidx.navigation.fragment.NavHostFragment"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
-
-    <androidx.fragment.app.FragmentContainerView
-        android:id="@+id/fragmentContainerCafeterias"
-        android:name="com.example.versin12.fragment.CafeteriasFragment"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="5" />
+        android:layout_weight="1"
+        app:defaultNavHost="true"
+        app:navGraph="@navigation/nav_graph" />
 
 </LinearLayout>

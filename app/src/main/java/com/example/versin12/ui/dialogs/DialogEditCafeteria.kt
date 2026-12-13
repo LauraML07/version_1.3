@@ -1,4 +1,4 @@
-package com.example.versin12.dialogues
+package com.example.versin12.ui.dialogs
 
 import android.app.Dialog
 import android.os.Bundle

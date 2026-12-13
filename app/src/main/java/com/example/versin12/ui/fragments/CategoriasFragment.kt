@@ -1,4 +1,4 @@
-package com.example.versin12.fragment
+package com.example.versin12.ui.fragments
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -6,9 +6,9 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.versin12.adapter.AdapterCategoria
-import com.example.versin12.MainActivity
-import com.example.versin12.objects_models.Repository
+import com.example.versin12.ui.adapters.AdapterCategoria
+import com.example.versin12.ui.activities.MainActivity
+import com.example.versin12.data.Repository
 import com.example.versin12.databinding.FragmentCategoriasBinding
 
 class CategoriasFragment : Fragment() {

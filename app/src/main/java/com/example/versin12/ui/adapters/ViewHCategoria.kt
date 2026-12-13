@@ -1,4 +1,4 @@
-package com.example.versin12.adapter
+package com.example.versin12.ui.adapters
 
 import android.graphics.Color
 import android.view.View

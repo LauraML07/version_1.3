@@ -1,4 +1,4 @@
-package com.example.versin12.objects_models
+package com.example.versin12.data
 
 import com.example.versin12.models.Cafeteria
 import com.example.versin12.models.Categoria

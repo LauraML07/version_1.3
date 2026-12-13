@@ -1,16 +1,17 @@
-package com.example.versin12.adapter
+package com.example.versin12.ui.adapters
 
-import android.R
 import android.view.View
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.example.versin12.models.Cafeteria
+import com.example.versin12.R
 import com.example.versin12.databinding.ItemCafeteriaBinding
+import com.example.versin12.models.Cafeteria
 
 class ViewHCafeteria(
     view: View,
     var deleteOnClick: (Int) -> Unit,
-    var updateOnClick: (Int) -> Unit
+    var updateOnClick: (Int) -> Unit,
+    var detailOnClick: (Int) -> Unit
 ) : RecyclerView.ViewHolder(view) {
 
     val binding = ItemCafeteriaBinding.bind(view)
@@ -32,6 +33,11 @@ class ViewHCafeteria(
     }
 
     private fun setOnClickListener() {
+        itemView.setOnClickListener {
+            if (adapterPosition != RecyclerView.NO_POSITION) {
+                detailOnClick(adapterPosition)
+            }
+        }
         binding.btnEdit.setOnClickListener {
             if (adapterPosition != RecyclerView.NO_POSITION) {
                 updateOnClick(adapterPosition)

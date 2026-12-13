@@ -1,4 +1,4 @@
-package com.example.versin12.fragment
+package com.example.versin12.ui.fragments
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -6,14 +6,16 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.versin12.adapter.AdapterCafeteria
-import com.example.versin12.models.Cafeteria
-import com.example.versin12.objects_models.Repository
+import com.example.versin12.R
+import com.example.versin12.ui.adapters.AdapterCafeteria
 import com.example.versin12.databinding.FragmentCafeteriasBinding
-import com.example.versin12.dialogues.DialogDeleteCafeteria
-import com.example.versin12.dialogues.DialogEditCafeteria
-import com.example.versin12.dialogues.DialogNewCafeteria
+import com.example.versin12.ui.dialogs.DialogDeleteCafeteria
+import com.example.versin12.ui.dialogs.DialogEditCafeteria
+import com.example.versin12.ui.dialogs.DialogNewCafeteria
+import com.example.versin12.models.Cafeteria
+import com.example.versin12.data.Repository
 
 class CafeteriasFragment : Fragment() {
 
@@ -44,8 +46,9 @@ class CafeteriasFragment : Fragment() {
 
         adapterCafeteria = AdapterCafeteria(
             listCafeterias,
-            { pos -> delCafeteria(pos) },
-            { pos -> updateCafeteria(pos) }
+            deleteOnClick = { pos -> delCafeteria(pos) },
+            updateOnClick = { pos -> updateCafeteria(pos) },
+            detailOnClick = { pos -> verDetalleCafeteria(pos) }
         )
         binding.myRecyclerView.adapter = adapterCafeteria
     }
@@ -57,6 +60,21 @@ class CafeteriasFragment : Fragment() {
             }
             dialog.show(parentFragmentManager, "NuevaCafeteria")
         }
+    }
+
+    private fun verDetalleCafeteria(pos: Int) {
+        val seleccionada = listCafeterias[pos]
+        val bundle = Bundle().apply {
+            putString("name", seleccionada.name)
+            putString("city", seleccionada.city)
+            putString("category", seleccionada.category)
+            putString("phone", seleccionada.phone)
+            putString("image", seleccionada.image)
+        }
+        findNavController().navigate(
+            R.id.action_homeFragment_to_detalleCafeteriaFragment,
+            bundle
+        )
     }
 
     private fun okOnNewCafeteria(cafeteria: Cafeteria) {

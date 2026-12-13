@@ -1,6 +1,5 @@
-package com.example.versin12
+package com.example.versin12.ui.activities
 
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
@@ -9,7 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.versin12.databinding.ActivityLoginBinding
-import com.example.versin12.dialogues.DialogRegistro
+import com.example.versin12.ui.dialogs.DialogRegistro
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
@@ -30,7 +29,7 @@ class LoginActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         // Si ya está logueado en preferencias compartidas, entra directo a MainActivity
-        val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
         if (prefs.getBoolean("logueado", false) && Firebase.auth.currentUser != null) {
             irAMainActivity(prefs.getString("email", "") ?: "")
             return
@@ -89,7 +88,7 @@ class LoginActivity : AppCompatActivity() {
         estaLogeado(email, pass) { ok, msg ->
             Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
             if (ok) {
-                val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                val prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
                 prefs.edit()
                     .putBoolean("logueado", true)
                     .putString("email", email)

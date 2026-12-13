@@ -1,4 +1,4 @@
-package com.example.versin12.adapter
+package com.example.versin12.ui.adapters
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -9,7 +9,8 @@ import com.example.versin12.models.Cafeteria
 class AdapterCafeteria(
     var listCafeterias: MutableList<Cafeteria>,
     var deleteOnClick: (Int) -> Unit,
-    var updateOnClick: (Int) -> Unit
+    var updateOnClick: (Int) -> Unit,
+    var detailOnClick: (Int) -> Unit
 ) : RecyclerView.Adapter<ViewHCafeteria>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHCafeteria {
@@ -17,7 +18,8 @@ class AdapterCafeteria(
         return ViewHCafeteria(
             layoutInflater.inflate(R.layout.item_cafeteria, parent, false),
             deleteOnClick,
-            updateOnClick
+            updateOnClick,
+            detailOnClick
         )
     }
 
