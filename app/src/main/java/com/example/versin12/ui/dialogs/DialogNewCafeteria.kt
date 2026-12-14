@@ -43,7 +43,7 @@ class DialogNewCafeteria(
     private fun recoverDataLayout(view: View): Cafeteria {
         val binding = DialogCafeteriaBinding.bind(view)
         val url = binding.txtViewUrlImage.text.toString().trim().ifEmpty {
-            "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/A_small_cup_of_coffee.JPG/320px-A_small_cup_of_coffee.JPG"
+            "https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=400"
         }
         return Cafeteria(
             binding.txtViewName.text.toString().trim(),
